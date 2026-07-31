@@ -1,0 +1,16 @@
+{
+  "name": "local-review-marketplace",
+  "owner": {
+    "name": "josep-reyero"
+  },
+  "metadata": {
+    "description": "Distribution test marketplace for the LFX local pre-PR review plugin."
+  },
+  "plugins": [
+    {
+      "name": "local-review",
+      "source": "./",
+      "description": "Local pre-PR review: the lfx-local-review host plus the general reviewer skill. Runs the review trio on headless Pi, or Claude subagents when Pi is unavailable."
+    }
+  ]
+}
