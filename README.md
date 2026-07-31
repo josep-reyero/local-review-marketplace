@@ -12,16 +12,25 @@ then runs it in some *other* repository that supplies its own reviewer brains?
 
 The skill files here are copied **byte for byte** from
 [`linuxfoundation/lfx-skills`](https://github.com/linuxfoundation/lfx-skills)
-at branch `feat/LFXV2-2895-local-review`, commit `bcf2914`. They are not
-maintained here and should never be edited here — a fork that drifts proves
-nothing about the thing under test. The only files authored in this repository
-are the two manifests and this README.
+at commit `ca43ebb` on **`main`**. They are not maintained here and should never
+be edited here — a fork that drifts proves nothing about the thing under test.
+The only files authored in this repository are the two manifests and this
+README.
 
-| Plugin version | Mirrors |
-|---|---|
-| `0.2.1` | `bcf2914` — says whose copy to repair when a skill is present but unusable |
-| `0.2.0` | `f35aa7f` — adds the plugin-install fault attribution and the namespaced-name warning |
-| `0.1.0` | `74899c2` |
+Earlier versions mirrored the `feat/LFXV2-2895-local-review` branch while it was
+open. That branch was merged upstream on 2026-07-31, so `main` is now the
+source and this mirror follows it.
+
+| Plugin version | Mirrors | What it added |
+|---|---|---|
+| `0.3.0` | `ca43ebb` (`main`, merged) | data-privacy/PII criteria in the general reviewer; `--base` range guards |
+| `0.2.1` | `bcf2914` | says whose copy to repair when a skill is present but unusable |
+| `0.2.0` | `f35aa7f` | plugin-install fault attribution; namespaced-name warning |
+| `0.1.0` | `74899c2` | initial mirror |
+
+Upstream's own plugin version is `0.1.1`. The versions in this table are **this
+test artifact's**, and count re-syncs rather than tracking upstream's numbering
+— see below for why they move at all.
 
 ### Why every re-sync bumps the version
 

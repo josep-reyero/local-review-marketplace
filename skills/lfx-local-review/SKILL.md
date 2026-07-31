@@ -111,11 +111,25 @@ Running in the background must never mean the review is lost.
 `--base <sha>` widens the range past the first parent; the host never derives a
 base itself. `--extra "<hint>"` passes a caller hint through to every reviewer.
 
-**`--base` goes to the probe as well as the launch**, and with the same value.
-The probe is where the pins you announce come from, and where the Claude
-fallback gets its pins — so a `--base` given only at launch makes you announce
-the first-parent range while Pi reviews a wider one, and hands the fallback
-trio a base the caller never asked for. Both calls or neither.
+A base that would not give a real forward range is refused before anything
+starts: one that resolves to the target itself (an empty range), and one that
+already contains the target (the range runs backwards and the change reads
+inverted). A base that has simply diverged from the target is fine and is
+exactly what this parameter is for — `--base main` after `main` moved on is a
+normal call, not an error.
+
+**`--base` goes to the probe as well as the launch.** The probe is where the
+pins you announce come from, and where the Claude fallback gets its pins — so a
+`--base` given only at launch makes you announce the first-parent range while
+Pi reviews a wider one, and hands the fallback trio a base the caller never
+asked for. Both calls or neither.
+
+**Pass the caller's value to the probe, and the probe's `base_sha` to the
+launch.** Not the same token twice: `--base` may be a movable ref, and
+`--base main` resolves at each call, so the probe can print one commit and the
+launch resolve a different one after a fetch in another terminal. `--commit`
+guards only the target. Forwarding the resolved `base_sha` pins both ends of
+the range to what you announced, exactly as `--commit` does for the target.
 
 **`--extra` is yours to carry in the fallback arm.** Passing it to the launcher
 reaches the Pi children; if the harness decision is Claude, put the same hint in
@@ -236,9 +250,18 @@ cycle is incomplete — rerun all three on Claude, not the failed one alone.
 ## After the review
 
 Fix findings in this session, then commit the fixes as their own conventional
-commits — `fix(<scope>): ...` — rather than amending. Rerun the whole trio
-afterwards, and run the repo's own readiness and preflight checks before opening
-a PR.
+commits — `fix(<scope>): ...` — rather than amending.
+
+**Rerun with the original base, not the default one.** A plain rerun pins
+`base_sha` to the new `HEAD`'s first parent — which is the commit you just
+reviewed — so it reviews the fix by itself. It can then come back with nothing
+to say while every finding from the first review is still sitting untouched in
+the original commit, and "no findings" on a fix is easily misread as "the
+findings are fixed". Pass `--base <the base_sha the first probe printed>` so
+the range stays the original change *plus* its fixes, and keep passing that
+same value for every later fix cycle.
+
+Then run the repo's own readiness and preflight checks before opening a PR.
 
 The existing `lfx-skills:lfx-*-code-reviewer` and `lfx-*-learnings-reviewer`
 named agents are unchanged and remain the right tool for repos that do not own
