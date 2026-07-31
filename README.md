@@ -12,15 +12,33 @@ then runs it in some *other* repository that supplies its own reviewer brains?
 
 The skill files here are copied **byte for byte** from
 [`linuxfoundation/lfx-skills`](https://github.com/linuxfoundation/lfx-skills)
-at branch `feat/LFXV2-2895-local-review`, commit `f35aa7f`. They are not
+at branch `feat/LFXV2-2895-local-review`, commit `bcf2914`. They are not
 maintained here and should never be edited here — a fork that drifts proves
 nothing about the thing under test. The only files authored in this repository
 are the two manifests and this README.
 
 | Plugin version | Mirrors |
 |---|---|
+| `0.2.1` | `bcf2914` — says whose copy to repair when a skill is present but unusable |
 | `0.2.0` | `f35aa7f` — adds the plugin-install fault attribution and the namespaced-name warning |
 | `0.1.0` | `74899c2` |
+
+### Why every re-sync bumps the version
+
+Claude Code caches an installed plugin at
+`<config>/plugins/cache/<marketplace>/<plugin>/<version>/` and records the
+`gitCommitSha` it came from in `installed_plugins.json`.
+
+**Republishing under the same version is therefore a live trap**, and not only
+an ambiguity about provenance: someone who installed before the republish keeps
+a cache directory that looks correct, is named correctly, and holds the old
+tree. Bumping the version makes the two copies distinguishable both in the
+cache path and in the recorded commit, so "which copy was actually tested?"
+stays answerable afterwards.
+
+That applies to any marketplace plugin under active iteration, not just this
+one — bump on every republish a human might install, whether or not the change
+is user-visible.
 
 Upstream is the Linux Foundation's; this copy is MIT-licensed exactly as the
 original is.
